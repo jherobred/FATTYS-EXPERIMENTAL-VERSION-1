@@ -48,6 +48,21 @@
     return `₱ ${num.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
 
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanitizeProofImageUrl(url) {
+    const raw = String(url || "").trim();
+    if (!raw) return "";
+    return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(raw) ? raw : "";
+  }
+
   function slugify(text) {
     return String(text || "")
       .toLowerCase()
@@ -387,7 +402,7 @@
       pickupTime: payload.pickupTime || "",
       payment: payload.payment || "GCash / Maya / QRPh",
       proofSummary: payload.proofSummary || "",
-      proofImg: payload.proofImg || "",
+      proofImg: sanitizeProofImageUrl(payload.proofImg),
       items: Array.isArray(payload.items) ? payload.items : [],
       totalNum,
       total: formatPeso(totalNum),
@@ -396,7 +411,9 @@
     };
     orders.unshift(entry);
     writeJSON(KEYS.customerOrders, orders);
-    addNotification(`<strong>${id}</strong> pickup order placed by ${entry.customer} (${entry.branch}).`);
+    addNotification(
+      `<strong>${escapeHtml(id)}</strong> pickup order placed by ${escapeHtml(entry.customer)} (${escapeHtml(entry.branch)}).`
+    );
     return entry;
   }
 
@@ -415,6 +432,12 @@
   function getSupplyOrders() {
     ensureSeeded();
     return readJSON(KEYS.supplyOrders, [], Array.isArray);
+  }
+
+  function getSupplyOrdersByBranch(branchName) {
+    const target = String(branchName || "").trim().toLowerCase();
+    if (!target) return [];
+    return getSupplyOrders().filter((o) => String(o.branch || "").trim().toLowerCase() === target);
   }
 
   function createSupplyOrder(payload) {
@@ -436,7 +459,9 @@
     };
     orders.unshift(entry);
     writeJSON(KEYS.supplyOrders, orders);
-    addNotification(`<strong>${id}</strong> supply order submitted by ${entry.branch} for ${entry.deliveryDate}.`);
+    addNotification(
+      `<strong>${escapeHtml(id)}</strong> supply order submitted by ${escapeHtml(entry.branch)} for ${escapeHtml(entry.deliveryDate)}.`
+    );
     return entry;
   }
 
@@ -605,7 +630,9 @@
     };
     list.unshift(entry);
     writeJSON(KEYS.customerInquiries, list);
-    addNotification(`New <strong>${entry.topic}</strong> inquiry (${id}) from ${entry.name}.`);
+    addNotification(
+      `New <strong>${escapeHtml(entry.topic)}</strong> inquiry (${escapeHtml(id)}) from ${escapeHtml(entry.name)}.`
+    );
     return entry;
   }
 
@@ -641,6 +668,7 @@
     init,
     resetDemoData,
     formatPeso,
+    sanitizeProofImageUrl,
     getMotion,
     setMotion,
     getBranch,
@@ -665,6 +693,7 @@
     createCustomerOrder,
     updateCustomerOrderStatus,
     getSupplyOrders,
+    getSupplyOrdersByBranch,
     createSupplyOrder,
     updateSupplyOrderStatus,
     getCommissaryPrepSummary,

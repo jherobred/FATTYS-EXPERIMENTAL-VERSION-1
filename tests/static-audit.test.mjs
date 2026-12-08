@@ -21,15 +21,24 @@ test("all 4 modular CSS files and js/shell.js exist", () => {
   }
 });
 
-test("tokens.css declares core accessibility, overflow, cursor, and motion-off rules", () => {
+test("tokens.css declares core accessibility, overflow, cursor, [hidden], and motion-off rules", () => {
   const tokens = fs.readFileSync(path.join(ROOT, "css/tokens.css"), "utf8");
   assert.match(tokens, /overflow-x:\s*clip/);
   assert.match(tokens, /:focus-visible/);
   assert.match(tokens, /cursor:\s*pointer/);
+  assert.match(tokens, /\[hidden\]\s*\{[^}]*display:\s*none\s*!important/i, "F1: Missing [hidden] display:none !important reset");
   assert.match(tokens, /html\.motion-off/);
   assert.match(tokens, /--red-deep:\s*#760f0f/i);
   assert.match(tokens, /--cream:\s*#fffaee/i);
   assert.match(tokens, /--diner-gold:\s*#f5a600/i);
+});
+
+test("portal.js scopes franchisee supply orders by branch, validates proof images, and shell.js closes portal modals on Escape", () => {
+  const portalSrc = fs.readFileSync(path.join(ROOT, "js/portal.js"), "utf8");
+  const shellSrc = fs.readFileSync(path.join(ROOT, "js/shell.js"), "utf8");
+  assert.match(portalSrc, /getSupplyOrdersByBranch\s*\(\s*branchName\s*\)/, "F2: Franchisee portal must filter supply orders by branchName");
+  assert.match(portalSrc, /sanitizeProofImageUrl/, "F3: Admin proof modal must sanitize proofImg URL");
+  assert.match(shellSrc, /initGlobalKeys\s*\(\s*\)\s*;[\s\S]*Fattys\.SHELL|openModal[\s\S]*ensureGlobalKeys/, "F4: Escape key handler must be active for portal modals without initPublicShell");
 });
 
 test("no literal colors or font-family outside tokens.css, no transition: all, and no 100vw", () => {

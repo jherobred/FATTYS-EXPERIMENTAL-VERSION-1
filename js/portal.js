@@ -244,7 +244,7 @@
     }
 
     function renderKPIsAndRecent() {
-      const allOrders = Fattys.STORE.getSupplyOrders();
+      const allOrders = Fattys.STORE.getSupplyOrdersByBranch(branchName);
       const activeOrders = allOrders.filter((o) => o.status !== "delivered");
       const upcomingDates = activeOrders
         .map((o) => o.deliveryDate)
@@ -397,7 +397,7 @@
     function renderHistory() {
       const tbody = document.getElementById("fr-history-body");
       if (!tbody) return;
-      const all = Fattys.STORE.getSupplyOrders();
+      const all = Fattys.STORE.getSupplyOrdersByBranch(branchName);
       const filtered = historyFilter === "all" ? all : all.filter((o) => o.status === historyFilter);
 
       if (filtered.length === 0) {
@@ -724,7 +724,7 @@
             <td>${Fattys.SHELL.escapeHtml(co.pickupDate || co.dateISO)} ${Fattys.SHELL.escapeHtml(co.pickupTime || "")}</td>
             <td>
               <button type="button" class="proof-link-btn" data-view-proof="${Fattys.SHELL.escapeHtml(co.id)}">
-                ${co.proofImg ? "View Screenshot" : Fattys.SHELL.escapeHtml(co.proofSummary || co.payment)}
+                ${Fattys.STORE.sanitizeProofImageUrl(co.proofImg) ? "View Screenshot" : Fattys.SHELL.escapeHtml(co.proofSummary || co.payment)}
               </button>
             </td>
             <td class="tabular-num">${Fattys.SHELL.escapeHtml(co.total)}</td>
@@ -752,6 +752,7 @@
         btn.addEventListener("click", () => {
           const order = Fattys.STORE.getCustomerOrders().find((o) => o.id === btn.dataset.viewProof);
           if (!order) return;
+          const safeProofUrl = Fattys.STORE.sanitizeProofImageUrl(order.proofImg);
           const itemsList = (order.items || [])
             .map((it) => `<li>${Fattys.SHELL.escapeHtml(it.title)} × ${it.qty}</li>`)
             .join("");
@@ -763,7 +764,7 @@
                 <strong>Branch:</strong> ${Fattys.SHELL.escapeHtml(order.branch)}<br>
                 <strong>Payment:</strong> ${Fattys.SHELL.escapeHtml(order.payment)} (${Fattys.SHELL.escapeHtml(order.proofSummary || "Confirmed")})
               </p>
-              ${order.proofImg ? `<img class="proof-modal-img" src="${order.proofImg}" alt="Uploaded payment proof for ${Fattys.SHELL.escapeHtml(order.id)}">` : `<p class="field-hint">No image attachment stored for this demo order; reference verified above.</p>`}
+              ${safeProofUrl ? `<img class="proof-modal-img" src="${Fattys.SHELL.escapeHtml(safeProofUrl)}" alt="Uploaded payment proof for ${Fattys.SHELL.escapeHtml(order.id)}">` : `<p class="field-hint">No image attachment stored for this demo order; reference verified above.</p>`}
               ${itemsList ? `<div class="receipt-box" style="margin-top:14px;"><strong>Items</strong><ul>${itemsList}</ul></div>` : ""}
             `,
             actionsHtml: `<button type="button" class="btn btn-primary btn-sm" data-modal-close>Close</button>`

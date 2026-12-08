@@ -225,6 +225,7 @@
   let drawerEl = null;
   let backdropEl = null;
   let activeModalEl = null;
+  let globalKeysBound = false;
 
   function ensureCartDrawer() {
     if (drawerEl) return;
@@ -372,6 +373,7 @@
   }
 
   function openModal({ title, bodyHtml, actionsHtml, onMount }) {
+    ensureGlobalKeys();
     closeModal();
     const overlay = document.createElement("div");
     overlay.className = "modal-overlay";
@@ -482,7 +484,9 @@
     nodes.forEach((n) => observer.observe(n));
   }
 
-  function initGlobalKeys() {
+  function ensureGlobalKeys() {
+    if (globalKeysBound) return;
+    globalKeysBound = true;
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (activeModalEl) {
@@ -503,7 +507,7 @@
     ensureCartDrawer();
     syncCartUI();
     initScrollReveal();
-    initGlobalKeys();
+    ensureGlobalKeys();
 
     document.getElementById("open-cart-btn")?.addEventListener("click", openCartDrawer);
   }

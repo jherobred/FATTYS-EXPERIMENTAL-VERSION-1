@@ -211,3 +211,50 @@ test("orders, commissary prep summary, inquiries, and resetDemoData work end to 
   assert.equal(Fattys.STORE.getMenuItems().length, 12);
   assert.equal(Fattys.STORE.getCommissaryItems().length, 19);
 });
+
+test("F2: getSupplyOrdersByBranch isolates orders to the logged-in franchisee branch", () => {
+  const { Fattys } = createBrowserContext();
+  Fattys.STORE.init();
+  const gentriOrders = Fattys.STORE.getSupplyOrdersByBranch("General Trias, Cavite Branch");
+  assert.ok(gentriOrders.length > 0);
+  assert.ok(gentriOrders.every((o) => o.branch === "General Trias, Cavite Branch"));
+  assert.equal(Fattys.STORE.getSupplyOrdersByBranch("Alabang Town Center Branch").length, 0);
+});
+
+test("F3: notifications escape user-supplied HTML and sanitizeProofImageUrl rejects unsafe URLs", () => {
+  const { Fattys } = createBrowserContext();
+  Fattys.STORE.init();
+
+  Fattys.STORE.createCustomerInquiry({
+    name: '<img src=x onerror="alert(1)">',
+    email: "x@example.com",
+    topic: "<b>Topic</b>",
+    message: "Test"
+  });
+  Fattys.STORE.createCustomerOrder({
+    customer: "<script>bad()</script>",
+    branch: "<i>Branch</i>",
+    items: [],
+    totalNum: 200
+  });
+  Fattys.STORE.createSupplyOrder({
+    branch: "<svg onload=1>",
+    deliveryDate: "2026-12-10",
+    items: [],
+    totalNum: 500
+  });
+
+  const texts = Fattys.STORE.getNotifications().slice(0, 3).map((n) => n.text).join("\n");
+  assert.doesNotMatch(texts, /<img|<script|<svg|<i>|<b>/i);
+  assert.match(texts, /&lt;img/);
+  assert.match(texts, /&lt;script/);
+  assert.match(texts, /&lt;svg/);
+
+  assert.equal(
+    Fattys.STORE.sanitizeProofImageUrl("data:image/png;base64,iVBORw0KGgo="),
+    "data:image/png;base64,iVBORw0KGgo="
+  );
+  assert.equal(Fattys.STORE.sanitizeProofImageUrl('data:image/svg+xml;base64,PHN2Zz4='), "");
+  assert.equal(Fattys.STORE.sanitizeProofImageUrl('javascript:alert(1)'), "");
+  assert.equal(Fattys.STORE.sanitizeProofImageUrl('" onerror="alert(1)'), "");
+});
