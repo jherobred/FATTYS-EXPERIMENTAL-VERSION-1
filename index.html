@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Fatty's American Diner | FATTYS-EXPERIMENTAL-VERSION-1</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/public.js" defer></script>
+</head>
+<body class="page-home" data-page="home">
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading Fatty's American Diner">
+    <img src="assets/img/logos/logo-full.webp" alt="Fatty's American Diner" width="380" height="204">
+    <span class="page-loader-hint">Click anywhere or press Escape to skip</span>
+  </div>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="hero-section surface-dark" id="home" aria-label="Welcome to Fatty's American Diner">
+      <img class="hero-wave-accent" src="assets/svg/wave-gold.svg" alt="" width="420" height="260" aria-hidden="true">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title"><span class="accent-gold">SAV</span>ORY</h1>
+          <p class="hero-lead">Crispy-edged smash burgers, hot honey chicken, and thick diner shakes made fresh to order in General Trias and Arca South.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="menu.html">Browse Full Menu</a>
+            <a class="btn btn-outline-cream" href="ordernow.html">Order Pickup</a>
+          </div>
+          <div class="hero-branch-note">
+            <span>Maple Grove, General Trias</span>
+            <span>Ayala Malls Arca South, Taguig</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/img/featured/hero.webp" alt="Fatty's signature smash burger with melted cheddar, pickles, and grilled onions" width="1512" height="889" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered-divider" aria-hidden="true"></div>
+
+    <section class="featured-section surface-dark" id="featured-showcase" aria-labelledby="featured-heading" data-reveal>
+      <div class="container">
+        <div class="featured-title-band">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+          <h2 class="section-heading" id="featured-heading">Featured Items</h2>
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+        </div>
+
+        <div class="featured-carousel-wrap">
+          <div class="featured-tiles-stage">
+            <button type="button" class="featured-tile-card side" id="featured-side-left" aria-label="View previous featured dish">
+              <img id="featured-left-img" src="assets/img/featured/featured-jalapeno.webp" alt="Cheesy Jalapeno Bombs" width="210" height="180" loading="lazy">
+            </button>
+            <div class="featured-tile-card center">
+              <img class="featured-cutout" id="featured-center-img" src="assets/img/featured/featured-chicken.webp" alt="XL Hot Honey Chicken Sandwich" width="320" height="270" loading="lazy">
+            </div>
+            <button type="button" class="featured-tile-card side" id="featured-side-right" aria-label="View next featured dish">
+              <img id="featured-right-img" src="assets/img/featured/featured-mozzarella.webp" alt="Mozzarella Sticks" width="210" height="180" loading="lazy">
+            </button>
+          </div>
+
+          <div class="featured-nav-arrows">
+            <button type="button" class="featured-arrow-btn" id="featured-prev" aria-label="Previous featured item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="featured-dots" id="featured-dots" aria-label="Choose featured dish"></div>
+            <button type="button" class="featured-arrow-btn" id="featured-next" aria-label="Next featured item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="featured-caption-card" aria-live="polite">
+            <div class="featured-caption-copy">
+              <div class="featured-badges" id="featured-badges"></div>
+              <h3 class="featured-dish-title" id="featured-dish-title">XL Hot Honey Chicken Sandwich</h3>
+              <span class="featured-dish-price" id="featured-dish-price">₱ 250.00</span>
+              <p class="featured-dish-desc" id="featured-dish-desc">Crunchy buttermilk-fried chicken fillet glazed in sweet-heat hot honey with tangy dill pickles on a toasted brioche bun.</p>
+            </div>
+            <div class="featured-cta-row">
+              <a class="btn btn-outline-cream" id="featured-detail-link" href="product-detail.html?item=xl-hot-honey-chicken-sandwich">View Details</a>
+              <button type="button" class="btn btn-gold" id="featured-add-btn">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered-divider" aria-hidden="true"></div>
+
+    <section class="partner-section" id="franchising" aria-labelledby="partner-heading" data-reveal>
+      <div class="partner-grid">
+        <div class="partner-media">
+          <img src="assets/img/brand/food-truck.jpg" alt="Fatty's American Diner crew member in front of the red food truck" width="862" height="978" loading="lazy">
+        </div>
+        <div class="partner-content">
+          <h2 class="partner-heading" id="partner-heading">Partner<span>With Us</span></h2>
+          <div class="partner-stars" aria-hidden="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+          </div>
+          <p class="partner-copy">Bring Fatty's American Diner to your neighborhood. We offer franchise setups for both physical mall stores and mobile food trucks backed by our central commissary.</p>
+          <div class="partner-actions">
+            <a class="btn btn-partner-retro" href="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-jfGZuS0AFnHw1dzUR5p-AO2Qs05j0RhaEbeGUK1_c0dw/viewform" target="_blank" rel="noopener noreferrer">Inquire Now</a>
+            <a class="btn btn-outline-dark" href="faqs.html#franchising">Read Franchise FAQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered-divider ribbon" aria-hidden="true"></div>
+
+    <section class="feedback-section" id="customer-love" aria-labelledby="feedback-heading" data-reveal>
+      <div class="container feedback-header">
+        <h2 class="section-heading" id="feedback-heading">Customer Love</h2>
+        <p class="feedback-note">Hover or focus any review card to pause scrolling, or use Motion: Off in the footer.</p>
+      </div>
+      <div class="feedback-viewport" tabindex="0" aria-label="Customer reviews">
+        <div class="feedback-track" id="feedback-track"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

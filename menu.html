@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Menu | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/public.js" defer></script>
+</head>
+<body data-page="menu">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="menu-promo-section surface-dark" aria-label="Featured menu promotions">
+      <div class="container">
+        <div class="promo-slider-shell">
+          <div class="promo-track" id="promo-track"></div>
+          <div class="promo-controls">
+            <div class="promo-dots" id="promo-dots"></div>
+            <div class="promo-arrow-pair">
+              <button type="button" class="featured-arrow-btn" id="promo-prev" aria-label="Previous promo slide">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="featured-arrow-btn" id="promo-next" aria-label="Next promo slide">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered-divider ribbon" aria-hidden="true"></div>
+
+    <section class="menu-main-section" id="menu-section">
+      <div class="container">
+        <div class="menu-toolbar">
+          <h1 class="menu-page-title">FULL DINER MENU</h1>
+          <div class="menu-search-box">
+            <label for="menu-search-input" class="sr-only">Search menu dishes</label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="menu-search-input" class="menu-search-input" placeholder="Search burgers, fries, shakes...">
+          </div>
+        </div>
+
+        <div class="menu-layout">
+          <aside class="category-rail" id="category-rail" aria-label="Menu categories"></aside>
+          <div class="menu-groups-wrap" id="menu-groups-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

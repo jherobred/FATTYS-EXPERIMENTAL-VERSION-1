@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Product Details | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/public.js" defer></script>
+</head>
+<body data-page="product-detail">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="detail-section">
+      <div class="container">
+        <a href="menu.html" class="detail-back-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          <span>Back to Menu</span>
+        </a>
+
+        <div class="detail-grid">
+          <div class="detail-media-card">
+            <img id="detail-img" src="assets/img/menu/fattys-original.jpg" alt="Menu item photo" width="600" height="450">
+          </div>
+
+          <div class="detail-panel">
+            <div class="featured-badges" id="detail-badges"></div>
+
+            <div class="detail-title-row">
+              <div>
+                <h1 id="detail-title" class="detail-title">Fatty's Original</h1>
+                <p id="detail-price" class="detail-price">₱ 200.00</p>
+              </div>
+              <div class="qty-stepper-lg" aria-label="Quantity selector">
+                <button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button>
+                <span id="detail-qty-value">1</span>
+                <button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <p id="detail-desc">Single smashed beef patty, melted cheese, onions, pickles, and Fatty's signature Love Sauce.</p>
+
+            <details class="detail-accordion">
+              <summary>
+                <span>Ingredients &amp; Allergens</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p id="detail-allergens">Ingredients: Smashed beef patty, American cheddar cheese, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy.</p>
+            </details>
+
+            <div class="combo-box" id="detail-combo-box" hidden>
+              <h2>Burger Combo Add-On</h2>
+              <p class="field-hint">Add Fatty's French Fries (+₱30.00 per burger), available only in combo with a burger.</p>
+              <div class="combo-row">
+                <img src="assets/img/menu/fattys-fries-supreme.jpg" alt="Fatty's French Fries" width="56" height="56">
+                <div>
+                  <strong>Fatty's French Fries</strong>
+                  <div class="field-hint">+ ₱ 30.00 each</div>
+                </div>
+                <button type="button" id="combo-toggle-btn" class="combo-toggle-btn" aria-pressed="false">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="detail-notes">Special Instructions / Notes</label>
+              <textarea id="detail-notes" class="form-textarea" rows="2" placeholder="For example: No pickles, extra Love Sauce, well done..."></textarea>
+            </div>
+
+            <button type="button" id="detail-add-btn" class="btn btn-primary">
+              Add to Bag (<span id="detail-total-price">₱ 200.00</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

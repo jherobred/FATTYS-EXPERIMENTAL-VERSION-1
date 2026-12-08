@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Order Now | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/public.js" defer></script>
+</head>
+<body data-page="ordernow">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="info-hero surface-dark">
+      <div class="container">
+        <h1>SELECT YOUR PICKUP BRANCH</h1>
+        <p>Choose your nearest Fatty's branch to browse live menu availability and schedule counter pickup.</p>
+      </div>
+    </section>
+
+    <section class="order-locator-section" id="locations">
+      <div class="container order-locator-grid">
+        <div class="map-frame" aria-label="Interactive map of Fatty's American Diner branches">
+          <div id="leaflet-map"></div>
+        </div>
+
+        <aside class="branch-panel" aria-label="Pickup branch selection">
+          <div id="branch-selector-view">
+            <div class="fulfillment-header">
+              <span class="fulfillment-pill">Pick-Up Only</span>
+              <span class="field-hint">Cart items stay saved on switch</span>
+            </div>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label for="branch-search">Filter Branch</label>
+              <input type="search" id="branch-search" class="form-input" placeholder="Search Cavite or Taguig...">
+            </div>
+
+            <div class="branch-cards-stack" id="branch-cards-list"></div>
+            <div class="branch-redirect-banner" id="branch-redirect-banner" role="status" hidden></div>
+          </div>
+
+          <div id="branch-confirm-view" class="branch-confirm-box" hidden>
+            <h2>Switch Pickup Store?</h2>
+            <p class="field-hint">Change your active pickup branch to <strong id="confirm-branch-target"></strong>? Items already in your bag will be kept.</p>
+            <div class="featured-cta-row">
+              <button type="button" id="confirm-branch-yes" class="btn btn-primary btn-sm">Yes, Switch Store</button>
+              <button type="button" id="confirm-branch-cancel" class="btn btn-ghost btn-sm">Keep Current Store</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

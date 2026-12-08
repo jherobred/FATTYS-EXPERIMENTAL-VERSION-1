@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Checkout | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/public.js" defer></script>
+</head>
+<body data-page="checkout">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="info-hero surface-dark">
+      <div class="container">
+        <h1>PICKUP CHECKOUT</h1>
+        <p>Review your bag, select your pickup slot, and confirm payment for counter pickup.</p>
+      </div>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="container checkout-grid">
+        <div class="checkout-card-stack">
+          <div class="checkout-card">
+            <h2 class="checkout-heading">Contact Information</h2>
+            <div class="form-group">
+              <label for="customer-name">Full Name</label>
+              <input type="text" id="customer-name" name="customerName" form="checkout-form" class="form-input" placeholder="Your Full Name" autocomplete="name" required>
+              <span class="field-error" id="error-customer-name" aria-live="polite"></span>
+            </div>
+            <div class="field-row-2">
+              <div class="form-group">
+                <label for="customer-phone">Mobile Number</label>
+                <input type="tel" id="customer-phone" name="customerPhone" form="checkout-form" class="form-input" placeholder="09XXXXXXXXX" inputmode="numeric" maxlength="11" autocomplete="tel" required>
+                <span class="field-error" id="error-customer-phone" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="customer-email">Email Address</label>
+                <input type="email" id="customer-email" name="customerEmail" form="checkout-form" class="form-input" placeholder="email@example.com" autocomplete="email" required>
+                <span class="field-error" id="error-customer-email" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <h2 class="checkout-heading">Your Order</h2>
+            <div class="order-line-list" id="checkout-items-list"></div>
+            <div>
+              <div class="order-line-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal" class="tabular-num">₱ 0.00</span>
+              </div>
+              <div class="order-total-row">
+                <span>Total Due</span>
+                <span id="checkout-total">₱ 0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2 class="checkout-heading">Pickup Schedule &amp; Payment</h2>
+
+          <div class="checkout-store-bar">
+            <div>
+              <span class="field-hint">Picking up from</span>
+              <strong id="checkout-branch-name">Fatty's, Ayala Malls Arca South, Taguig</strong>
+            </div>
+            <a href="ordernow.html?return=checkout">Change store?</a>
+          </div>
+
+          <div id="tuesday-alert" class="tuesday-alert" role="note" hidden>
+            <strong>General Trias (Maple Grove) is closed on Tuesdays.</strong>
+            <span>Your pickup date has been pre-set to tomorrow (Wednesday), or you can switch to Arca South for same-day pickup.</span>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" id="switch-arca-btn">Switch to Arca South Today</button>
+            </div>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <div class="field-row-2">
+              <div class="form-group">
+                <label for="pickup-date">Pickup Date</label>
+                <input type="date" id="pickup-date" name="pickupDate" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="pickup-time">Pickup Time</label>
+                <input type="time" id="pickup-time" name="pickupTime" class="form-input" required>
+              </div>
+            </div>
+            <p id="pickup-hours-hint" class="field-hint" style="margin-top:-8px;margin-bottom:6px;"></p>
+            <span class="field-error" id="error-pickup-time" aria-live="polite" style="display:block;margin-bottom:14px;"></span>
+
+            <fieldset class="payment-fieldset">
+              <legend>Payment Method</legend>
+              <label class="payment-radio-card">
+                <input type="radio" name="paymentMethod" value="GCash / Maya / QRPh" checked>
+                <span>GCash / Maya / QRPh</span>
+              </label>
+              <label class="payment-radio-card">
+                <input type="radio" name="paymentMethod" value="Credit or Debit Card">
+                <span>Credit or Debit Card</span>
+              </label>
+            </fieldset>
+
+            <div id="ewallet-proof-box" class="payment-panel">
+              <p class="field-hint">Send payment to <strong>Fatty's American Diner</strong> (GCash / Maya / QRPh: <strong>0954 176 4119</strong>), then enter your reference number and upload your payment screenshot.</p>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="payment-ref-number">Reference Number</label>
+                <input type="text" id="payment-ref-number" name="paymentRefNumber" class="form-input" placeholder="Enter transaction reference number">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="payment-proof-file">Proof of Payment Screenshot</label>
+                <label class="proof-upload-box" for="payment-proof-file">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 20h16"/></svg>
+                  <span id="payment-proof-filename">Upload Payment Screenshot</span>
+                  <input type="file" id="payment-proof-file" name="paymentProof" accept="image/*">
+                </label>
+                <img id="payment-proof-preview" class="proof-preview-img" alt="Uploaded payment confirmation preview" width="240" height="180" hidden>
+              </div>
+              <span class="field-error" id="error-payment-proof" aria-live="polite"></span>
+            </div>
+
+            <div id="card-confirm-box" class="payment-panel" hidden>
+              <p class="field-hint">Confirm your card option below, or choose to pay via the store card terminal upon pickup.</p>
+              <div class="field-row-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="card-brand">Card Option</label>
+                  <select id="card-brand" name="cardBrand" class="form-select">
+                    <option value="Visa">Visa</option>
+                    <option value="Mastercard">Mastercard</option>
+                    <option value="Terminal at Pickup">Pay via Card Terminal at Pickup</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="card-last4">Last 4 Digits (optional)</label>
+                  <input type="text" id="card-last4" name="cardLast4" class="form-input" inputmode="numeric" maxlength="4" placeholder="1234">
+                </div>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="card-confirm-check">
+                <span>I confirm payment via Credit or Debit Card, or at the store card terminal upon pickup.</span>
+              </label>
+              <span class="field-error" id="error-card-confirm" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Place Pickup Order</button>
+          </form>
+
+          <div id="order-confirmation-box" class="confirmation-box" hidden>
+            <span class="field-hint">Your Pickup Order Number</span>
+            <strong id="generated-order-number" class="confirm-order-number">FAD-0000</strong>
+            <div id="order-confirm-details" class="confirm-meta"></div>
+            <p class="field-hint">Present this order number at the counter when picking up your bag.</p>
+            <div class="featured-cta-row">
+              <button type="button" class="btn btn-gold btn-sm" id="copy-order-btn">Copy Order #</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="print-order-btn">Print Receipt</button>
+              <a href="menu.html" class="btn btn-primary btn-sm">Order More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
