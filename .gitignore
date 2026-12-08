@@ -22,3 +22,6 @@ local.properties
 Thumbs.db
 desktop.ini
 *.log
+
+# Figma local metadata (never commit)
+/.figma/entity_refs.json
