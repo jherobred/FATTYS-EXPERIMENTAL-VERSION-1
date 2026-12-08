@@ -68,8 +68,21 @@
   function initPortalChrome(portalRole, onAfterReset) {
     const sidebar = document.getElementById("portal-sidebar");
     const mobileBtn = document.getElementById("portal-mobile-nav-btn");
+    const sidebarCloseBtn = document.getElementById("portal-sidebar-close");
+    const sidebarBackdrop = document.getElementById("portal-sidebar-backdrop");
     const navLinks = document.querySelectorAll(".portal-nav-link[data-tab]");
     const tabPanels = document.querySelectorAll(".portal-tab-panel");
+
+    function setSidebarOpen(open, restoreFocus) {
+      if (sidebar) sidebar.classList.toggle("open", open);
+      if (sidebarBackdrop) sidebarBackdrop.hidden = !open;
+      if (mobileBtn) mobileBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        sidebarCloseBtn?.focus();
+      } else if (restoreFocus) {
+        mobileBtn?.focus();
+      }
+    }
 
     function activateTab(tabId) {
       navLinks.forEach((lnk) => {
@@ -80,8 +93,7 @@
       tabPanels.forEach((panel) => {
         panel.classList.toggle("active", panel.dataset.tabPanel === tabId);
       });
-      if (sidebar) sidebar.classList.remove("open");
-      if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+      setSidebarOpen(false, false);
     }
 
     navLinks.forEach((lnk) => {
@@ -99,8 +111,16 @@
     });
 
     mobileBtn?.addEventListener("click", () => {
-      const open = sidebar?.classList.toggle("open");
-      mobileBtn.setAttribute("aria-expanded", String(Boolean(open)));
+      const next = !sidebar?.classList.contains("open");
+      setSidebarOpen(next, !next);
+    });
+
+    sidebarCloseBtn?.addEventListener("click", () => setSidebarOpen(false, true));
+    sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false, true));
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860 && sidebar?.classList.contains("open")) {
+        setSidebarOpen(false, false);
+      }
     });
 
     // User greeting
@@ -143,6 +163,8 @@
     function closePopovers() {
       if (notifPop) notifPop.hidden = true;
       if (profilePop) profilePop.hidden = true;
+      notifBtn?.setAttribute("aria-expanded", "false");
+      profileBtn?.setAttribute("aria-expanded", "false");
     }
 
     notifBtn?.addEventListener("click", (e) => {
@@ -152,6 +174,7 @@
       if (notifPop && willOpen) {
         renderNotifications();
         notifPop.hidden = false;
+        notifBtn.setAttribute("aria-expanded", "true");
       }
     });
 
@@ -159,7 +182,10 @@
       e.stopPropagation();
       const willOpen = profilePop?.hidden;
       closePopovers();
-      if (profilePop && willOpen) profilePop.hidden = false;
+      if (profilePop && willOpen) {
+        profilePop.hidden = false;
+        profileBtn.setAttribute("aria-expanded", "true");
+      }
     });
 
     document.addEventListener("click", (e) => {
@@ -167,7 +193,12 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePopovers();
+      if (e.key === "Escape") {
+        closePopovers();
+        if (sidebar?.classList.contains("open")) {
+          setSidebarOpen(false, true);
+        }
+      }
     });
 
     document.getElementById("clear-notifs-btn")?.addEventListener("click", () => {

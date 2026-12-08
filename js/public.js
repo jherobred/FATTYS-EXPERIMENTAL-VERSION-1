@@ -542,9 +542,9 @@
 
     if (document.getElementById("leaflet-map") && typeof global.L !== "undefined") {
       map = global.L.map("leaflet-map", { zoomControl: true }).setView([14.445, 120.96], 11);
-      global.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      global.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+        attribution: "&copy; OpenStreetMap contributors"
       }).addTo(map);
 
       const pinIcon = global.L.divIcon({

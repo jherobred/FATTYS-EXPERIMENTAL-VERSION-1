@@ -21,9 +21,14 @@
   <div class="portal-layout">
     <aside class="portal-sidebar surface-dark" id="portal-sidebar" aria-label="Admin Portal Navigation">
       <div class="sidebar-brand">
-        <a href="index.html" aria-label="Fatty's American Diner home">
-          <img src="assets/img/logos/logo-nav.webp" alt="Fatty's American Diner" width="142" height="46">
-        </a>
+        <div class="sidebar-brand-top">
+          <a href="index.html" aria-label="Fatty's American Diner home">
+            <img src="assets/img/logos/logo-nav.webp" alt="Fatty's American Diner" width="142" height="46">
+          </a>
+          <button type="button" class="icon-close-btn portal-sidebar-close" id="portal-sidebar-close" aria-label="Close navigation menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
         <span class="sidebar-role-tag">Admin Portal</span>
         <span class="version-pill">FATTYS-EXPERIMENTAL-VERSION-1</span>
       </div>
@@ -69,6 +74,7 @@
         <a href="portal-login.html" class="portal-nav-link" data-portal-logout>Log Out</a>
       </div>
     </aside>
+    <div class="portal-sidebar-backdrop" id="portal-sidebar-backdrop" hidden></div>
 
     <div class="portal-main-wrap">
       <header class="portal-topbar">

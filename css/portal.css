@@ -164,6 +164,18 @@ body.portal-body {
   border-bottom: 1px solid var(--border-on-dark);
 }
 
+.sidebar-brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.portal-sidebar-close,
+.portal-sidebar-backdrop {
+  display: none;
+}
+
 .sidebar-brand img {
   height: 46px;
   width: auto;
@@ -470,6 +482,11 @@ body.portal-body {
   white-space: nowrap;
 }
 
+.portal-table td:first-child,
+.portal-table .tabular-num {
+  white-space: nowrap;
+}
+
 .portal-table select,
 .portal-table input[type="number"] {
   min-height: 38px;
@@ -739,12 +756,31 @@ body.portal-body {
     transform: translateX(0);
   }
 
+  .portal-sidebar-close {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .portal-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1010;
+    background-color: var(--backdrop);
+  }
+
   .portal-mobile-nav-btn {
     display: inline-flex;
   }
 
   .portal-topbar {
     padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-greeting h1 {
+    font-size: 1.35rem;
   }
 
   .portal-content {

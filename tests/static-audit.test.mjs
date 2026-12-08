@@ -36,9 +36,18 @@ test("tokens.css declares core accessibility, overflow, cursor, [hidden], and mo
 test("portal.js scopes franchisee supply orders by branch, validates proof images, and shell.js closes portal modals on Escape", () => {
   const portalSrc = fs.readFileSync(path.join(ROOT, "js/portal.js"), "utf8");
   const shellSrc = fs.readFileSync(path.join(ROOT, "js/shell.js"), "utf8");
+  const publicSrc = fs.readFileSync(path.join(ROOT, "js/public.js"), "utf8");
+  const adminHtml = fs.readFileSync(path.join(ROOT, "admin-portal.html"), "utf8");
+  const franchiseeHtml = fs.readFileSync(path.join(ROOT, "franchisee-portal.html"), "utf8");
   assert.match(portalSrc, /getSupplyOrdersByBranch\s*\(\s*branchName\s*\)/, "F2: Franchisee portal must filter supply orders by branchName");
   assert.match(portalSrc, /sanitizeProofImageUrl/, "F3: Admin proof modal must sanitize proofImg URL");
   assert.match(shellSrc, /initGlobalKeys\s*\(\s*\)\s*;[\s\S]*Fattys\.SHELL|openModal[\s\S]*ensureGlobalKeys/, "F4: Escape key handler must be active for portal modals without initPublicShell");
+  assert.match(publicSrc, /tile\.openstreetmap\.org/, "ordernow.html map must use OpenStreetMap tiles without API key watermark");
+  assert.doesNotMatch(publicSrc, /basemaps\.cartocdn\.com/, "Remove API-key-gated Carto basemap");
+  assert.match(adminHtml, /portal-sidebar-close/);
+  assert.match(adminHtml, /portal-sidebar-backdrop/);
+  assert.match(franchiseeHtml, /portal-sidebar-close/);
+  assert.match(franchiseeHtml, /portal-sidebar-backdrop/);
 });
 
 test("no literal colors or font-family outside tokens.css, no transition: all, and no 100vw", () => {

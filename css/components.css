@@ -731,8 +731,9 @@ body.page-home .site-header.is-scrolled,
 /* ---- Toast Notifications ---- */
 .toast-stack {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 1200;
   display: grid;
   gap: 10px;
@@ -754,7 +755,7 @@ body.page-home .site-header.is-scrolled,
   box-shadow: var(--shadow-md);
   font-size: var(--text-sm);
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(-8px);
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
