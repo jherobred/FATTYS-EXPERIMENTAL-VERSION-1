@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
-const PUBLIC_PAGES = [
+const ALL_PAGES = [
   "index.html",
   "menu.html",
   "product-detail.html",
@@ -15,18 +15,21 @@ const PUBLIC_PAGES = [
   "locations.html",
   "faqs.html",
   "terms.html",
-  "privacy.html"
+  "privacy.html",
+  "portal-login.html",
+  "franchisee-portal.html",
+  "admin-portal.html"
 ];
 
-test("all 10 public pages and js/public.js exist", () => {
-  for (const rel of [...PUBLIC_PAGES, "js/public.js"]) {
+test("all 13 pages, js/public.js, and js/portal.js exist", () => {
+  for (const rel of [...ALL_PAGES, "js/public.js", "js/portal.js"]) {
     assert.equal(fs.existsSync(path.join(ROOT, rel)), true, `Missing ${rel}`);
   }
 });
 
-test("public HTML pages pass semantics, asset links, isolation, and anti-slop hygiene", () => {
+test("all 13 HTML pages pass semantics, asset links, isolation, and anti-slop hygiene", () => {
   const titles = new Set();
-  for (const file of PUBLIC_PAGES) {
+  for (const file of ALL_PAGES) {
     const html = fs.readFileSync(path.join(ROOT, file), "utf8");
     assert.match(html, /<html\s+lang="en"/i, `Missing lang="en" in ${file}`);
     assert.match(html, /FATTYS-EXPERIMENTAL-VERSION-1/, `Missing app label in ${file}`);
@@ -56,7 +59,7 @@ test("public HTML pages pass semantics, asset links, isolation, and anti-slop hy
         continue;
       }
       const clean = raw.split(/[?#]/)[0];
-      if (!clean || clean === "portal-login.html") continue;
+      if (!clean) continue;
       assert.equal(
         fs.existsSync(path.join(ROOT, clean)),
         true,

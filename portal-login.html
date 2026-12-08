@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Portal Login | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body class="portal-body" data-page="portal-login">
+  <header class="login-header surface-dark">
+    <div class="container login-header-inner">
+      <a href="index.html" aria-label="Return to Fatty's American Diner home">
+        <img src="assets/img/logos/logo-nav.webp" alt="Fatty's American Diner" width="148" height="48">
+      </a>
+      <div class="featured-cta-row">
+        <span class="version-pill">FATTYS-EXPERIMENTAL-VERSION-1</span>
+        <a href="index.html" class="btn btn-outline-cream btn-sm">Back to Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="login-shell">
+    <section class="login-visual-col" aria-label="Fatty's Diner Brand Showcase">
+      <img src="assets/img/brand/food-truck.jpg" alt="Fatty's American Diner food truck crew" width="862" height="978" fetchpriority="high">
+      <div class="login-visual-caption">
+        <h2>FRANCHISEE &amp; ADMIN PORTAL</h2>
+        <p>Manage branch commissary deliveries, live public menu availability, pickup orders, and inquiries.</p>
+      </div>
+    </section>
+
+    <section class="login-form-col" aria-label="Portal sign in">
+      <div class="login-card">
+        <h1>PORTAL LOG IN</h1>
+        <p class="field-hint">Sign in with your Admin or Franchisee portal email. Admin emails open the Commissary Admin Portal; branch emails open the Franchisee Portal.</p>
+
+        <div class="demo-fills">
+          <span class="demo-fills-label">Quick Demo Sign-In Fill</span>
+          <div class="demo-fills-row">
+            <button type="button" class="demo-fill-btn" data-demo-email="admin@fattysdiner.ph" data-demo-pass="Fattys@2026">Admin Demo</button>
+            <button type="button" class="demo-fill-btn" data-demo-email="taguig@fattysdiner.ph" data-demo-pass="Fattys@2026">Taguig Franchisee</button>
+            <button type="button" class="demo-fill-btn" data-demo-email="gentri@fattysdiner.ph" data-demo-pass="Fattys@2026">GenTri Franchisee</button>
+          </div>
+        </div>
+
+        <form id="portal-login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Portal Email</label>
+            <input type="email" id="login-email" name="email" class="form-input" placeholder="email@fattysdiner.ph" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" class="form-input" placeholder="Enter password" autocomplete="current-password" required>
+          </div>
+
+          <p class="field-error" id="portal-login-error" aria-live="polite" style="margin-bottom:12px;"></p>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Log In to Portal</button>
+        </form>
+
+        <button type="button" class="forgot-btn" id="forgot-password-btn">Forgot Password?</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Franchisee Portal | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body class="portal-body" data-page="franchisee-portal">
+  <div class="portal-layout">
+    <aside class="portal-sidebar surface-dark" id="portal-sidebar" aria-label="Franchisee Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Fatty's American Diner home">
+          <img src="assets/img/logos/logo-nav.webp" alt="Fatty's American Diner" width="142" height="46">
+        </a>
+        <span class="sidebar-role-tag">Franchisee Portal</span>
+        <span class="version-pill">FATTYS-EXPERIMENTAL-VERSION-1</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Franchisee sections">
+        <ul>
+          <li>
+            <a href="#tab-dashboard" class="portal-nav-link active" data-tab="dashboard" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-order-supplies" class="portal-nav-link" data-tab="order-supplies">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.5h10.8L20 7H6"/></svg>
+              <span>Order Supplies</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-order-history" class="portal-nav-link" data-tab="order-history">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="13" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7V9z"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+              <span>Order History</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="portal-nav-link">Back to Website</a>
+        <a href="portal-login.html" class="portal-nav-link" data-portal-logout>Log Out</a>
+      </div>
+    </aside>
+
+    <div class="portal-main-wrap">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="portal-mobile-nav-btn" id="portal-mobile-nav-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div class="topbar-greeting">
+            <h1 id="portal-greeting">Welcome, Juan Dela Cruz</h1>
+            <p class="topbar-role" id="portal-role-label">FRANCHISEE, TAGUIG CITY BRANCH</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="topbar-icon-btn" id="notif-toggle-btn" aria-label="Open notifications">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+            <span class="cart-badge" id="notif-count-badge">0</span>
+          </button>
+          <button type="button" class="topbar-icon-btn" id="profile-toggle-btn" aria-label="Open account options">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span>Account</span>
+          </button>
+
+          <div class="popover-card" id="notif-popover" hidden>
+            <div class="popover-header">
+              <strong>Portal Alerts</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-notifs-btn">Clear</button>
+            </div>
+            <ul class="popover-list" id="notif-list"></ul>
+          </div>
+
+          <div class="popover-card" id="profile-popover" hidden>
+            <div class="popover-header">
+              <strong>Demo Controls</strong>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="portal-motion-btn" data-motion-toggle>Motion: On</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-demo-btn">Reset Demo Data</button>
+            <a href="admin-portal.html" class="btn btn-outline-dark btn-sm">Switch to Admin View</a>
+            <a href="portal-login.html" class="btn btn-primary btn-sm" data-portal-logout>Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <!-- TAB 1: DASHBOARD -->
+        <section class="portal-tab-panel active" data-tab-panel="dashboard" aria-label="Franchisee Dashboard">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Active Supply Orders</span>
+              <strong class="kpi-value" id="fr-kpi-active">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Next Delivery Date</span>
+              <strong class="kpi-value" id="fr-kpi-delivery" style="font-size:1.55rem;">No upcoming</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Total Logged Spend</span>
+              <strong class="kpi-value" id="fr-kpi-spend" style="font-size:1.65rem;">₱ 0.00</strong>
+            </article>
+            <article class="kpi-card kpi-cta-card">
+              <button type="button" class="btn btn-gold" data-jump-tab="order-supplies">+ Place Supply Order</button>
+            </article>
+          </div>
+
+          <div class="portal-split-2">
+            <section class="panel-card">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Recent Supply Orders</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump-tab="order-history">View All</button>
+              </div>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Date</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fr-recent-orders-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-card">
+              <h2 class="panel-title">Quick Reorder Staples</h2>
+              <div class="staple-list" id="fr-quick-staples"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TAB 2: ORDER SUPPLIES -->
+        <section class="portal-tab-panel" data-tab-panel="order-supplies" aria-label="Order Commissary Supplies">
+          <div class="filter-toolbar">
+            <div style="width:min(340px,100%);">
+              <label for="supply-search" class="sr-only">Search commissary supplies</label>
+              <input type="search" id="supply-search" class="form-input" placeholder="Search 19+ commissary supplies...">
+            </div>
+            <div>
+              <label for="supply-category-filter" class="sr-only">Filter by supply category</label>
+              <select id="supply-category-filter" class="form-select">
+                <option value="all">All Categories</option>
+                <option value="meats">Meats &amp; Patties</option>
+                <option value="bakery">Buns &amp; Bread</option>
+                <option value="dairy-sauces">Dairy, Sauces &amp; Seasonings</option>
+                <option value="sides">Sides &amp; Toppings</option>
+                <option value="packaging">Packaging &amp; Liners</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="supply-split">
+            <div class="commissary-grid" id="commissary-catalog"></div>
+
+            <aside class="panel-card supply-summary-card" aria-label="Supply Order Summary">
+              <h2 class="panel-title">Order Summary</h2>
+              <form id="supply-order-form">
+                <div class="form-group">
+                  <span class="field-hint">Ordering Branch</span>
+                  <strong id="summary-branch-name">Taguig City Branch</strong>
+                </div>
+
+                <div class="form-group">
+                  <label for="preferred-delivery-date">Preferred Delivery Date</label>
+                  <input type="date" id="preferred-delivery-date" class="form-input" required>
+                </div>
+
+                <div class="order-line-list" id="supply-summary-items" style="margin-bottom:14px;"></div>
+
+                <div class="form-group">
+                  <label for="supply-order-notes">Delivery Notes</label>
+                  <textarea id="supply-order-notes" class="form-textarea" rows="2" placeholder="Receiving hours or special packing notes..."></textarea>
+                </div>
+
+                <div class="order-total-row" style="margin-bottom:14px;">
+                  <span>Total</span>
+                  <span id="supply-order-total">₱ 0.00</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Supply Order</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 3: ORDER HISTORY -->
+        <section class="portal-tab-panel" data-tab-panel="order-history" aria-label="Supply Order History">
+          <div class="tab-pills-row" role="tablist" aria-label="Filter order history by status">
+            <button type="button" class="filter-pill-btn active" data-history-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill-btn" data-history-filter="pending" role="tab" aria-selected="false">Pending</button>
+            <button type="button" class="filter-pill-btn" data-history-filter="approved" role="tab" aria-selected="false">Approved</button>
+            <button type="button" class="filter-pill-btn" data-history-filter="dispatched" role="tab" aria-selected="false">Dispatched</button>
+            <button type="button" class="filter-pill-btn" data-history-filter="delivered" role="tab" aria-selected="false">Delivered</button>
+          </div>
+
+          <section class="panel-card">
+            <h2 class="panel-title">Supply Order History</h2>
+            <div class="table-scroll">
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Delivery Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="fr-history-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

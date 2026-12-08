@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="FATTYS-EXPERIMENTAL-VERSION-1">
+  <title>Admin Portal | Fatty's American Diner (FATTYS-EXPERIMENTAL-VERSION-1)</title>
+  <link rel="icon" type="image/webp" href="assets/img/logos/logo-nav.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body class="portal-body" data-page="admin-portal">
+  <div class="portal-layout">
+    <aside class="portal-sidebar surface-dark" id="portal-sidebar" aria-label="Admin Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Fatty's American Diner home">
+          <img src="assets/img/logos/logo-nav.webp" alt="Fatty's American Diner" width="142" height="46">
+        </a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+        <span class="version-pill">FATTYS-EXPERIMENTAL-VERSION-1</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <ul>
+          <li>
+            <a href="#tab-dashboard" class="portal-nav-link active" data-tab="dashboard" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-supply-orders" class="portal-nav-link" data-tab="supply-orders">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.5h10.8L20 7H6"/></svg>
+              <span>Supply Orders</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-customer-orders" class="portal-nav-link" data-tab="customer-orders">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="13" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7V9z"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+              <span>Customer Orders</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-commissary-menu" class="portal-nav-link" data-tab="commissary-menu">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+              <span>Commissary &amp; Menu</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-franchisees-inquiries" class="portal-nav-link" data-tab="franchisees-inquiries">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h5l2 3h4l2-3h5"/><path d="M5 5h14l2 7v7H3v-7l2-7z"/></svg>
+              <span>Franchisees &amp; Inquiries</span>
+              <span class="nav-pill-count" id="nav-inquiries-badge" hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="portal-nav-link">Back to Website</a>
+        <a href="portal-login.html" class="portal-nav-link" data-portal-logout>Log Out</a>
+      </div>
+    </aside>
+
+    <div class="portal-main-wrap">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="portal-mobile-nav-btn" id="portal-mobile-nav-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div class="topbar-greeting">
+            <h1 id="portal-greeting">Welcome, Juan</h1>
+            <p class="topbar-role" id="portal-role-label">COMMISSARY ADMIN</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="topbar-icon-btn" id="notif-toggle-btn" aria-label="Open notifications">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+            <span class="cart-badge" id="notif-count-badge">0</span>
+          </button>
+          <button type="button" class="topbar-icon-btn" id="profile-toggle-btn" aria-label="Open account options">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span>Admin</span>
+          </button>
+
+          <div class="popover-card" id="notif-popover" hidden>
+            <div class="popover-header">
+              <strong>Portal Alerts</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-notifs-btn">Clear</button>
+            </div>
+            <ul class="popover-list" id="notif-list"></ul>
+          </div>
+
+          <div class="popover-card" id="profile-popover" hidden>
+            <div class="popover-header">
+              <strong>Demo Controls</strong>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="portal-motion-btn" data-motion-toggle>Motion: On</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-demo-btn">Reset Demo Data</button>
+            <a href="franchisee-portal.html" class="btn btn-outline-dark btn-sm">Switch to Franchisee View</a>
+            <a href="portal-login.html" class="btn btn-primary btn-sm" data-portal-logout>Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <!-- TAB 1: DASHBOARD -->
+        <section class="portal-tab-panel active" data-tab-panel="dashboard" aria-label="Admin Operational Dashboard">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Pending Supply Orders</span>
+              <strong class="kpi-value" id="admin-kpi-supply">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Deliveries Due Today</span>
+              <strong class="kpi-value" id="admin-kpi-due">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Pending Customer Orders</span>
+              <strong class="kpi-value" id="admin-kpi-cust">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">New Inquiries</span>
+              <strong class="kpi-value" id="admin-kpi-inq">0</strong>
+            </article>
+          </div>
+
+          <div class="portal-split-2">
+            <section class="panel-card">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Incoming Supply Orders Queue</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump-tab="supply-orders">Manage All</button>
+              </div>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Branch</th>
+                      <th>Delivery</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-queue-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-card">
+              <h2 class="panel-title">Active Commissary Prep Summary</h2>
+              <p class="field-hint">Aggregated totals across all Pending and Approved branch supply orders.</p>
+              <ul class="prep-list" id="admin-prep-list"></ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- TAB 2: SUPPLY ORDERS -->
+        <section class="portal-tab-panel" data-tab-panel="supply-orders" aria-label="Supply Orders Management">
+          <div class="filter-toolbar">
+            <div class="tab-pills-row" role="tablist" aria-label="Filter supply orders">
+              <button type="button" class="filter-pill-btn active" data-admin-supply-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-pill-btn" data-admin-supply-filter="pending" role="tab" aria-selected="false">Pending</button>
+              <button type="button" class="filter-pill-btn" data-admin-supply-filter="approved" role="tab" aria-selected="false">Approved</button>
+              <button type="button" class="filter-pill-btn" data-admin-supply-filter="dispatched" role="tab" aria-selected="false">Dispatched</button>
+              <button type="button" class="filter-pill-btn" data-admin-supply-filter="delivered" role="tab" aria-selected="false">Delivered</button>
+            </div>
+            <div>
+              <label for="admin-supply-date" class="sr-only">Filter supply orders by delivery date</label>
+              <input type="date" id="admin-supply-date" class="form-input">
+            </div>
+          </div>
+
+          <section class="panel-card">
+            <h2 class="panel-title">Branch Supply Orders</h2>
+            <div class="table-scroll">
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Branch</th>
+                    <th>Delivery Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Packing Slip</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-supply-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- TAB 3: CUSTOMER ORDERS -->
+        <section class="portal-tab-panel" data-tab-panel="customer-orders" aria-label="Customer Orders Management">
+          <div class="filter-toolbar">
+            <div class="tab-pills-row">
+              <label for="admin-cust-status" class="sr-only">Filter customer orders by status</label>
+              <select id="admin-cust-status" class="form-select">
+                <option value="all">All Order Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="preparing">Preparing</option>
+                <option value="ready">Ready</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div>
+              <label for="admin-cust-date" class="sr-only">Filter customer orders by date</label>
+              <input type="date" id="admin-cust-date" class="form-input">
+            </div>
+          </div>
+
+          <section class="panel-card">
+            <h2 class="panel-title">Customer Pickup Orders</h2>
+            <div class="table-scroll">
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Branch</th>
+                    <th>Pickup Slot</th>
+                    <th>Payment Proof</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-customer-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- TAB 4: COMMISSARY & MENU -->
+        <section class="portal-tab-panel" data-tab-panel="commissary-menu" aria-label="Commissary Catalog and Public Menu">
+          <div class="tab-pills-row" role="tablist" aria-label="Catalog sections">
+            <button type="button" class="filter-pill-btn active" data-subtab-btn="commissary-catalog" role="tab" aria-selected="true">Commissary Supply Catalog</button>
+            <button type="button" class="filter-pill-btn" data-subtab-btn="public-menu" role="tab" aria-selected="false">Public Customer Menu</button>
+          </div>
+
+          <div class="subtab-panel active" id="subtab-commissary-catalog">
+            <div class="panel-card">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Commissary Catalog</h2>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-supply">+ Add Supply Item</button>
+              </div>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Category</th>
+                      <th>Unit</th>
+                      <th>Price (PHP)</th>
+                      <th>In Stock</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-commissary-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="subtab-public-menu">
+            <div class="panel-card">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Public Customer Menu</h2>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-dish">+ Add Menu Dish</button>
+              </div>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>Dish Name</th>
+                      <th>Category</th>
+                      <th>Price (PHP)</th>
+                      <th>Available</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-menu-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: FRANCHISEES & INQUIRIES -->
+        <section class="portal-tab-panel" data-tab-panel="franchisees-inquiries" aria-label="Franchisees and Inquiries">
+          <div class="tab-pills-row" role="tablist" aria-label="Franchisee and inquiry sections">
+            <button type="button" class="filter-pill-btn active" data-subtab-btn="active-franchisees" role="tab" aria-selected="true">Active Franchisees</button>
+            <button type="button" class="filter-pill-btn" data-subtab-btn="franchise-inquiries" role="tab" aria-selected="false">
+              <span>Franchise Inquiries</span>
+              <span class="nav-pill-count" id="subtab-fr-badge" hidden>0</span>
+            </button>
+            <button type="button" class="filter-pill-btn" data-subtab-btn="customer-inquiries" role="tab" aria-selected="false">
+              <span>Customer Inquiries</span>
+              <span class="nav-pill-count" id="subtab-ci-badge" hidden>0</span>
+            </button>
+          </div>
+
+          <div class="subtab-panel active" id="subtab-active-franchisees">
+            <div class="panel-card">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Franchisee Portal Accounts</h2>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-franchisee">+ Create Franchisee Account</button>
+              </div>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>Branch Name</th>
+                      <th>Franchisee Name</th>
+                      <th>Login Email</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-franchisees-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="subtab-franchise-inquiries">
+            <div class="panel-card">
+              <h2 class="panel-title">Franchise Applications &amp; Inquiries</h2>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Applicant</th>
+                      <th>Contact</th>
+                      <th>Preferred Location</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-fr-inquiries-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="subtab-customer-inquiries">
+            <div class="panel-card">
+              <h2 class="panel-title">Customer Inquiries (from FAQs Page)</h2>
+              <div class="table-scroll">
+                <table class="portal-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Topic</th>
+                      <th>Message</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-cust-inquiries-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
