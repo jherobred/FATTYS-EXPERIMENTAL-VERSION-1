@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+target/
+.dart_tool/
+.gradle/
+
+# Secrets & local config
+.env
+.env.*
+local.properties
+*.keystore
+*.jks
+*.pem
+*.key
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
